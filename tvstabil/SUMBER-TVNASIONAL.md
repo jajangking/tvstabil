@@ -118,6 +118,75 @@ Pilihan diurut dari yang benar:
 
 ---
 
+## 6. UPDATE — Mode standalone tanpa server pendamping (2026-12-30 malam)
+
+APK final `build/tvstabil-1.5.2-standalone.apk` tidak bergantung ke server
+pendamping sama sekali. Dua dependensi lama dihapus:
+
+### 6a. Poclive (RCTI/MNCTV/GTV/iNews) — mint di dalam app
+
+`PocliveMinter` (di `classes2.dex`, dipanggil `LocalProxy.serve()` sebelum
+fetch upstream) me-refresh token poclive yang kedaluwarsa dari dalam app:
+scrape apikey+JWT tamu RCTI+ → API toutatis → URL master baru; variant &
+segmen diterjemahkan dari cache master segar. GTV/iNews di-remint setelah
+540 detik dipakai (guest limited-viewing 660 detik).
+
+**Bug yang ditemukan saat tes:** fast-path lama mengembalikan URL token lama
+hanya karena `exp`-nya masih >600 detik — padahal sesi guest GTV-nya sudah
+mati. Diperbaiki: semua request poclive selalu diterjemahkan lewat cache
+master (remint bila cache stale), segmen di luar window playlist baru
+diganti segmen terbaru. `FakePlayer.onPlayerError` juga me-retry sumber
+yang sama 1×/30 detik (proxy/minter akan me-refresh token).
+
+Terbukti: playlist dengan token kedaluwarsa tetap bisa putar RCTI & GTV
+setelah auto-refresh luar dimatikan; GTV bertahan melewati 660 detik
+berkat remint minter (cek 00:09, started 23:57).
+
+### 6b. Vidio (SCTV/Indosiar/ANTV/MDTV) — ExoPlayer + VidioMint in-app
+
+MediaPlayer (Stagefright) menolak HLS fMP4/CMAF Vidio
+(`MEDIA_ERROR_MALFORMED`), dan URL proxy tanpa ekstensi `.m3u8` membuat
+sniffing gagal total. Solusi in-app:
+
+- `FakePlayer extends MediaPlayer` berbasis **ExoPlayer** (Media3 1.5.1,
+  di-dex sebagai `classes2.dex`): API MediaPlayer yang dipakai app
+  di-override ke ExoPlayer (setDataSource/prepareAsync/start/pause/
+  getCurrentPosition/getDuration/setSurface/listener, dll).
+  Titik patch: satu-satunya `new MediaPlayer()` di `ensurePlayer()`.
+- Entry playlist `vidio:<id>` ditangani `VidioMint` di dalam app:
+  scrape `streamSignature` halaman live (parsing manual `indexOf` —
+  regex ICU Android tidak cocok untuk pola ini), POST `/auth`,
+  AES-256-CBC encrypt api-key, GET `api.vidio.com/livestreamings/<id>/stream`.
+  Token ±5 menit; `FakePlayer` me-remint saat error/ended.
+- Master Vidio berisi variant AV1 di urutan atas — ExoPlayer memilih
+  sendiri; di device uji (Helio) playback jalan di variant AVC.
+
+Hasil tes standalone (resolver & auto-refresh luar **dimatikan**):
+Indosiar ✅ live, ANTV ✅, MDTV (mint OK, struktur sama dengan ANTV),
+SCTV ⚠️ saat ini dibalas Vidio dengan `right_blocked` (10050002) dari
+jaringan/IP ini — Python dari jaringan yang sama juga kena; di pagi hari
+dari jaringan rumah SCTV mint-nya berhasil. Ini keputusan hak siar
+server, bukan bug client; akan terbuka lagi mengikuti IP/program.
+
+### 6c. File baru
+
+- `fakeplayer-src/tvstabil/{FakePlayer,PocliveMinter,VidioMint}.java`
+  — source Java yang di-compile ke `classes2.dex`
+- `build-standalone.sh` — build lengkap standalone (download dep Media3/
+  Guava/Kotlin bila belum ada → javac → d8 → apktool → zip dex → sign)
+- `nasional-v6.m3u` — playlist standalone 30 channel
+  (entry Vidio `vidio:204/205/782/875`, poclive boleh token basi —
+  di-refresh PocliveMinter)
+- `build/tvstabil-1.5.2-standalone.apk` — APK standalone terinstal
+
+### Dependensi runtime standalone
+
+Hanya butuh: internet + playlist v6 terpasang. Resolver
+(`vidio-resolver.py`) dan auto-refresh luar kini **opsional/legacy**
+— tetap disimpan di repo sebagai jalur lama/fallback.
+
+---
+
 ## 5. LANJUTAN — Semua channel terbuka (2026-12-30, build 1.5.2-patched)
 
 ### Patch aplikasi (di `apktool/`, APK final: `build/tvstabil-1.5.2-final2.apk`)

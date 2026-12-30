@@ -3809,9 +3809,9 @@
 
     .line 1482
     :cond_0
-    new-instance v0, Landroid/media/MediaPlayer;
+    new-instance v0, Ltvstabil/FakePlayer;
 
-    invoke-direct {v0}, Landroid/media/MediaPlayer;-><init>()V
+    invoke-direct {v0, p0}, Ltvstabil/FakePlayer;-><init>(Landroid/content/Context;)V
 
     iput-object v0, p0, Lid/tvstabil/player/MainActivity;->player:Landroid/media/MediaPlayer;
 

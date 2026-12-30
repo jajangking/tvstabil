@@ -1878,6 +1878,12 @@
 
     iget-object v3, v0, Lid/tvstabil/player/LocalProxy$Target;->url:Ljava/lang/String;
 
+    invoke-static {v3}, Ltvstabil/PocliveMinter;->resolve(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lid/tvstabil/player/LocalProxy$Target;->url:Ljava/lang/String;
+
     invoke-direct {v2, v3}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v2}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;

@@ -13,8 +13,9 @@ hasil bongkaran APK asli, patch smali, script pendukung, dan playlist final.
 | GTV, iNews | poclive RCTI+ via LocalProxy app | guest limited 660 dtk → auto-refresh me-replay |
 | TVRI Nasional | ott-balancer.tvri.go.id (resmi) | langsung |
 | BeritaSatu | tenbytecdn (halaman resmi) | langsung |
-| Indosiar | Vidio guest token → resolver remux | **live sungguhan** |
-| SCTV, ANTV, MDTV | Vidio guest token → resolver remux | preview window 180 dtk tertunda per sesi token |
+| Indosiar | in-app VidioMint + ExoPlayer (FakePlayer) | **live sungguhan** |
+| ANTV, MDTV | in-app VidioMint + ExoPlayer | preview window 180 dtk tertunda per sesi token |
+| SCTV | in-app VidioMint + ExoPlayer | sama seperti ANTV, tapi saat ini sedang `right_blocked` di server Vidio (IP/program) — di jaringan lain/waktu lain terbuka lagi |
 | CNBC Indonesia (Web) | WebEmbed detik | autoplay |
 | CNN Indonesia (Web) | WebEmbed detik | perlu 1× tap/OK |
 | Kompas TV (Web) | kompas.tv/live | perlu 1× tap/OK, player kecil di halaman |
@@ -41,40 +42,51 @@ Bongkaran APK asli: `tvstabil/LAPORAN.md`.
 
 Decode referensi Java ada di `tvstabil/jadx/`, APK asli di `tvstabil/pull/`.
 
-## Komponen pendukung (host LAN yang sama dengan device)
+## Mode standalone (tanpa server pendamping) — DEFAULT
 
-- **`tvstabil/vidio-resolver.py`** — server remux Vidio (port 18080).
-  Mint guest token (alur streamlink: signature halaman + AES api-key),
-  saring master (buang AV1), ffmpeg stream-copy fMP4→TS-HLS lokal,
-  supervisor restart saat token habis. Vidio fMP4/CMAF tidak bisa
-  dimainkan MediaPlayer langsung — ini jembatannya.
-- **`tvstabil/mint-rctiplus.py`** — mint URL poclive segar (sekali jalan).
-- **`tvstabil/auto-refresh-poclive.py`** — loop background: mint token
-  poclive tiap 9 menit, splice ke `nasional-live.m3u`, push ke app via
-  broadcast `playlist_b64`; GTV/iNews di-replay otomatis.
+APK `1.5.2-standalone` (`tvstabil/build-standalone.sh`) **tidak butuh server
+pendamping sama sekali**:
+
+- **ExoPlayer** menggantikan MediaPlayer lewat `FakePlayer`
+  (`tvstabil/fakeplayer-src/`) — HLS fMP4/CMAF Vidio bisa diputar langsung.
+- **`VidioMint`** di dalam app me-mint token Vidio guest (signature halaman +
+  AES api-key, alur streamlink) untuk entry playlist berskema `vidio:<id>`,
+  dan me-remint otomatis saat error/ended/token habis.
+- **`PocliveMinter`** di dalam app me-refresh token poclive RCTI+ yang
+  kedaluwarsa (dipanggil LocalProxy sebelum fetch upstream; GTV/iNews
+  di-remint tiap 540 detik). Token poclive kedaluwarsa di playlist tidak
+  masalah — app yang me-mint ulang sendiri.
+
+```sh
+# 1) pasang APK standalone (signer sama dengan build sebelumnya: install -r)
+adb install -r tvstabil/build/tvstabil-1.5.2-standalone.apk
+
+# 2) dorong playlist standalone (30 channel, entry Vidio = vidio:<id>)
+SERIAL=<ip:port-adb> sh tvstabil/push-playlist.sh tvstabil/nasional-v6.m3u
+```
+
+Catatan: IP/port ADB wireless bisa berubah (DHCP/hotspot) — hanya untuk
+perintah adb manual. Playlist standalone tidak mengandung IP host sama sekali.
+
+### Komponen legacy (opsional, tidak wajib lagi)
+
+- **`tvstabil/vidio-resolver.py`** — server remux Vidio lama (port 18080,
+  ffmpeg). Hanya diperlukan untuk build lama (final2, MediaPlayer).
+- **`tvstabil/auto-refresh-poclive.py`** — loop mint token poclive dari luar
+  via ADB. Tidak wajib lagi sejak PocliveMinter in-app.
+- **`tvstabil/mint-rctiplus.py`** — mint URL poclive segar (sekali jalan, dari host).
 - **`tvstabil/push-playlist.sh`** — dorong playlist manual ke device.
 - **`tvstabil/tvstabil-debug.sh`** — CLI debug app (`ping/status/play/...`).
 - **`keep-adb-stabil.sh`** — jaga koneksi ADB wireless tetap tersambung.
 
-## Menjalankan
+## Build APK
 
 ```sh
-# 1) resolver Vidio + auto-refresh (background, di host satu LAN dengan TV/HP)
-python3 tvstabil/vidio-resolver.py &
-python3 tvstabil/auto-refresh-poclive.py &
+# Standalone (disarankan): smali + classes2.dex (ExoPlayer + minter)
+sh tvstabil/build-standalone.sh
+adb install -r tvstabil/build/tvstabil-1.5.2-standalone.apk
 
-# 2) dorong playlist final (30 channel) ke device
-SERIAL=<ip:port-adb> sh tvstabil/push-playlist.sh tvstabil/nasional-live.m3u
-```
-
-Catatan: IP/port ADB wireless dan IP LAN device bisa berubah (DHCP/hotspot).
-Script auto-refresh menemukan device dari `adb devices` dan memperbarui
-IP resolver di playlist runtime secara otomatis. Entry Vidio di playlist
-memakai `http://<IP-LAN>:18080/vidio/<id>.m3u8` — ganti IP-nya bila pindah jaringan.
-
-## Build APK patched
-
-```sh
+# Hanya smali (tanpa ExoPlayer/minter, build lama):
 apktool b tvstabil/apktool -o build-unsigned.apk
 apksigner sign --ks tvstabil-debug.keystore --out tvstabil-1.5.2-final.apk build-unsigned.apk
 adb install -r tvstabil-1.5.2-final.apk   # signer sama dengan yang terinstal
