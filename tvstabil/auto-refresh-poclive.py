@@ -111,7 +111,13 @@ def main():
                 log("device tidak ditemukan, tunggu 60s (connect ADB manual bila perlu)")
                 time.sleep(60)
                 continue
-            host = serial.rsplit(":", 1)[0]
+            if ":" in serial:
+                host = serial.rsplit(":", 1)[0]
+            else:
+                ipout = adb("-s", serial, "shell",
+                            "ip -4 addr show wlan0 2>/dev/null")
+                mm = re.search(r"inet (\d+\.\d+\.\d+\.\d+)", ipout)
+                host = mm.group(1) if mm else serial
             if not adb("-s", serial, "shell", "pidof id.tvstabil.player"):
                 adb("-s", serial, "shell", "am start -n id.tvstabil.player/.MainActivity")
                 time.sleep(5)
