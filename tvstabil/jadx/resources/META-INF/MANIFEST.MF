@@ -1,0 +1,29 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: VKyqJIbxYN6+4fyiUfJAJNpyYUfQAdx80x5gSczEQRs=
+
+Name: assets/nasional.m3u
+SHA-256-Digest: oW/TII/qBRxZ/BCTHQNSe39e5gys7y4v/XlmBv6V7X4=
+
+Name: classes.dex
+SHA-256-Digest: 66vfb3TqS6jFS+F/lyKKoHXDGG0j+EsFop/T8XbTzME=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: YqSP6mfVl3zS1dsVOsaYjm4Q5FrGDfSQwahCO0wQSvg=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: kviTia4qw0MYf4Jg2dV1nildHqrAbOrGNgvws47iE+w=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: wh3DyGnnG82Js9CtVQ8acmsRhRY88Js21frNm6zjqpI=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: dWwEuWIXFE99R99DkN5xyjc195+NipI6cyfyLb7NnKM=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: pK+WgRqesziFUGgyrnfabj+QwIEwHuRXQy/vB/wNarE=
+
+Name: resources.arsc
+SHA-256-Digest: cxjI7VhF5N9LrdZo0hjtuQfVPxM5G5VxOrMlDbHBbJc=
+

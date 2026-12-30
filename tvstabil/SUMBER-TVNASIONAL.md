@@ -1,0 +1,192 @@
+# Source TV Nasional yang Belum Ada — Hasil Pencarian & Tes (2026-12-30)
+
+Playlist_final: `nasional-v3.m3u` (23 channel = 17 lama + 6 baru). Sudah didorong ke device
+via `playlist_b64` (device melaporkan `channels=23`).
+
+## Ringkasan hasil
+
+| Channel | Source | Status di server | Status di device (app saat ini) |
+|---|---|---|---|
+| **RCTI** | poclive RCTI+ (token) | ✅ master+variant 200 (s.d. 720p) | ❌ FAIL `stage=direct` — wajib Referer, direct tidak bisa pasang header |
+| **MNCTV** | poclive RCTI+ (token) | ✅ sama | ❌ FAIL `stage=direct` (sama) |
+| **GTV** | poclive RCTI+ (token) | ✅ playlist OK, guest limited 660 dtk | ❌ FAIL `stage=direct` (sama) |
+| **iNews** | poclive RCTI+ (token) | ✅ playlist OK, guest limited 660 dtk | ❌ belum dites, tapi host sama → pasti FAIL direct |
+| **TVRI Nasional** | `ott-balancer.tvri.go.id/live/eds/Nasional/...` (resmi TVRI) | ✅ s.d. 1080p | ✅ **PREPARED, playing=true** |
+| **BeritaSatu** | tenbytecdn di halaman resmi beritasatu.com | ✅ 200 (dengan/tanpa referer) | ✅ **PREPARED, playing=true** |
+| SCTV | Vidio live/204 (`webview:`) | halaman resmi (redirect dari sctv.co.id) | ❌ tembok login "Masuk dulu buat nonton ini" |
+| Indosiar | Vidio live/205 (`webview:`) | halaman resmi | ❌ tembok login (sama) |
+| MDTV | Vidio live/875 (`webview:`) | halaman resmi | ❌ tembok login (sama) |
+| Kompas TV | `kompas.tv/live` (`webview:`) | player YouTube (videoId di halaman) | ❌ tidak autoplay (thumbnail + tombol play) |
+| CNN Indonesia | `cnnindonesia.com/tv` (`webview:`) | player Detik di bawah lipatan halaman | ⚠️ halaman tampil, player di bawah fold — tidak layak |
+| CNBC Indonesia | `cnbcindonesia.com/tv` (`webview:`) | halaman 200 | ⚠️ belum dites, pola sama dengan CNN |
+| **ANTV** | — | **belum ketemu** | — (lihat percobaan di bawah) |
+
+## 1. MNC Group (RCTI, MNCTV, GTV, iNews) — ketemu di API resmi RCTI+
+
+Halaman `https://www.rctiplus.com/tv/rcti` memuat API key + guest JWT untuk:
+
+```
+GET https://toutatis.rctiplus.com/video/live/api/v1/live/<id>/url?appierid=
+Headers: Authorization: <guest JWT dari halaman>, apikey: <dari halaman>
+Referer: https://www.rctiplus.com/
+  id 1 = RCTI    id 2 = MNCTV    id 3 = GTV    id 4 = iNews
+```
+
+Respons `data.url` adalah URL poclive bertoken, contoh:
+`https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=<unix>~hmac=<...>`
+
+Fakta yang sudah diverifikasi:
+- Token berlaku **~10 jam** (mint 08:49 → exp ±18:49 hari yang sama). Tanpa token: 403.
+- poclive **wajib header Referer** — tanpa referer 403, dengan
+  `Referer: https://www.rctiplus.com/` 200. User-Agent **tidak** terikat token
+  (UA apa pun jalan asal referer benar).
+- Varian: 144p/240p/360p/480p/720p, bandwidth 223K–1,27M — cocok untuk mode hemat.
+- RCTI & MNCTV: `status.code=0`, tidak dibatasi.
+  GTV & iNews: `code=41`, `limited_viewing=true`, durasi guest **660 detik** lalu minta login.
+
+Script mint ulang (ambil apikey+JWT segar dari halaman setiap jalan):
+`python3 mint-rctiplus.py` → mencetak entry M3U siap tempel.
+
+### Yang harus diubah di aplikasi (1 baris + 1 perbaikan)
+
+Di device, poclive gagal karena `playChannel()` memilih jalur **direct** untuk host ini.
+Proxy hanya dipakai bila `isProxyHopeless(host)` true (MainActivity:273).
+Patch minimal di source Java developer:
+
+```java
+private boolean isProxyHopeless(String str) {
+    String hostOf = hostOf(str);
+    return hostOf.contains("poclive.rctiplus.id")        // <-- TAMBAHKAN
+        || hostOf.contains("cnbcindonesia.com")
+        || hostOf.contains("video.detik.com")
+        || hostOf.contains("bpmedialive.com");
+}
+```
+
+Perbaikan yang lebih benar sekalian: proxy dipakai bila channel punya referrer/UA
+kustom (bukan daftar host). Nama fungsi/loader `proxyStage` saat ini menyesatkan
+(`true` = pakai proxy).
+
+### Token kedaluwarsa — strategi jangka panjang
+
+Jangan bakar URL bertoken ke `assets/nasional.m3u` sebagai solusi permanen.
+Pilihan diurut dari yang benar:
+1. **Resolver di app (paling benar):** URL channel ditulis skema khusus,
+   mis. `rctiplus:1`. Di `playChannel()`/`LocalProxy`, deteksi skema itu,
+   panggil API toutatis (apikey+guest JWT tertanam/di-scrape), cache URL
+   sampai mendekati `exp`, lalu putar lewat proxy dengan referer RCTI+.
+2. **Operasional sementara:** jalankan `mint-rctiplus.py` tiap token habis,
+   rakit ulang playlist, dorong via CONFIG `playlist_b64` (script `push-playlist.sh`),
+   atau host file v3 di suatu URL lalu set `custom_playlist_url` + `reload`.
+   Tetap butuh patch proxy di atas agar poclive bisa diputar.
+3. Catatan: `tvg-id` entry poclive sengaja dibuat unik (`@RCTIPLUS`) supaya
+   refresh dari iptv-org tidak menimpanya dengan URL server mati `202.150.172.59`.
+
+## 2. TVRI Nasional & BeritaSatu — langsung bisa, sudah terbukti di device
+
+- TVRI Nasional: `https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8`
+  (server resmi, pola sama dengan TVRI World/Jakarta yang sudah ada). Tanpa token/referer.
+- BeritaSatu: `https://lnd0t3b922.tenbytecdn.com/ta-sg1/e6b57b20-.../master.m3u8`
+  (diambil dari player halaman resmi beritasatu.com). Tanpa referer juga jalan.
+  Isi tayangannya setara BTV yang sudah ada di playlist.
+
+## 3. Yang sudah dicoba dan buntu (jangan diulang tanpa cara baru)
+
+- **iptv-org (46K, 176 channel):** RCTI/GTV/Indosiar/SCTV/TVRI-HD semua dari
+  `202.150.172.59` — **timeout** dari jaringan sini (curl exit 28). ANTV dari
+  `103.58.160.157:8278` → **401**. Kompas TV (dens `swiftservehd`) & BeritaSatu
+  (bpmedialive) → **DNS tidak resolve**. MDTV `wahyu1ptv.pages.dev` → **404**.
+  MNCTV & iNews **tidak ada** di iptv-org sama sekali.
+- **ANTV:** `antvklik.com` sekarang redirect ke jagodangdut.com; `an.tv` tidak ada
+  path live; streaming resmi tinggal Vision+ (berbayar) / Vidio (perlu login).
+  Belum ada source langsung — kandidat terakhir: cek halaman live ANTV di Vidio
+  via pencarian situs, atau MIVO. Status: **belum ketemu**.
+- **SCTV/Indosiar/MDTV via Vidio:** id resmi 204/205/875 benar (title halaman cocok),
+  tapi WebView mentok login. Tanpa sesi login user di WebView, tidak akan jalan.
+- **CNN/CNBC via Detik:** URL chunklist iptv-org (`video.detik.com/livecnn/...`)
+  putus di tengah respon (HTTP/2 stream error) dari jaringan sini; halaman `/tv`
+  resmi ada tapi player di bawah lipatan. CNBC `/live` = 404, yang benar `/tv`.
+- **Kompas TV:** player resmi berbasis YouTube iframe — tidak autoplay di WebView app.
+
+## 4. File hasil
+
+- `nasional-v3.m3u` — 23 channel (17 lama + RCTI, MNCTV, GTV, iNews, TVRI Nasional, BeritaSatu)
+- `nasional-v2.m3u` — versi 29 channel termasuk kandidat webview yang gagal (arsip percobaan)
+- `mint-rctiplus.py` — mint token poclive segar (MNC group)
+- `push-playlist.sh` — dorong file M3U ke device via broadcast `playlist_b64`
+- `iptv-org-id.m3u` — snapshot referensi iptv-org saat pencarian
+
+---
+
+## 5. LANJUTAN — Semua channel terbuka (2026-12-30, build 1.5.2-patched)
+
+### Patch aplikasi (di `apktool/`, APK final: `build/tvstabil-1.5.2-final2.apk`)
+
+1. `poclive.rctiplus.id` ditambahkan ke `isProxyHopeless()` → RCTI/MNCTV/GTV/iNews
+   lewat LocalProxy (referer terpasang). **TERBUKTI: keempatnya PREPARED/playing.**
+2. **Token proxy diperpendek** (`LocalProxy.urlFor`): dulu base64 payload
+   ~450 karakter; sekarang ID hex 8 karakter + `ConcurrentHashMap` di memori
+   (`decodeToken` lookup map dulu, fallback base64 lama tetap ada).
+3. **FIX KRITIS — ekstensi `.m3u8` pada URL proxy:** MediaPlayer/GenericSource
+   mengenali HLS dari akhiran URL `.m3u8`; URL proxy `/p/<token>` tanpa ekstensi
+   menyebabkan "cannot create extractor" untuk semua master playlist lewat proxy.
+   Sekarang `urlFor` menambah akhiran `.m3u8` dan `handle()` men-strip-nya
+   sebelum decode token. **Ini akar masalah kenapa jalur proxy tidak pernah jalan.**
+4. `launchMode="singleTop"` pada MainActivity — cegah instance dobel
+   (broadcast CONFIG dulu dieksekusi dua kali).
+5. Timeout prepare 7 detik → **30 detik** (0x1b58 → 0x7530) untuk channel
+   yang butuh waktu (resolver Vidio).
+6. versionCode 7→8, versionName `1.5.2-patched`. **Signer BARU**
+   (`tvstabil-debug.keystore`, di-gitignore — backup di luar repo!).
+   Update dari APK asli wajib uninstall dulu (signer beda).
+
+### Vidio (SCTV 204 / Indosiar 205 / ANTV 782 / MDTV 875) — via resolver remux
+
+Stream Vidio adalah HLS fMP4/CMAF yang ditolak MediaPlayer
+(`MEDIA_ERROR_MALFORMED`), jadi tidak bisa dimainkan langsung.
+`vidio-resolver.py` (port 18080 di host LAN yang sama dengan device):
+
+- Mint guest token memakai alur streamlink: `streamSignature` dari halaman
+  live + api-key AES-256-CBC (`/auth`) + header `x-signature/x-api-key/...`
+  ke `api.vidio.com/livestreamings/<id>/stream?initialize=true`.
+- Saring master (buang AV1, 720p AVC dulu), lalu **ffmpeg stream-copy
+  me-remux fMP4 → TS-HLS lokal** (`-protocol_whitelist ...tls...`,
+  `-user_agent` Chrome — Akamai memberi 404 untuk UA Lavf — input via
+  endpoint internal HTTP, `-re` pacing, playlist EVENT).
+- Supervisor me-restart ffmpeg dengan token baru saat token Akamai
+  (±5–15 menit) habis; prewarm semua channel saat resolver start;
+  idle-stop setelah 180 detik tak dipakai.
+
+Karakter per channel (preview-tokenized guest):
+- **Indosiar: live sungguhan** (sliding playlist, tanpa ENDLIST) ✅
+- **SCTV/ANTV/MDTV:** window DVR preview 180 detik per sesi token
+  (±5–25 menit di belakang live, maju tiap sesi token baru ±30 menit).
+  Terbuka & bisa ditonton, tapi tertunda dan berganti window per sesi.
+
+Entry playlist: `http://<IP-LAN>:18080/vidio/<id>.m3u8` (direct, bukan proxy app).
+
+### CNN / CNBC / Kompas TV — WebEmbed/WebView
+
+- Stream langsung CNN/CNBC (`live.cnnindonesia.com`, `live.cnbcindonesia.com`)
+  me-reset koneksi curl/python/Java dari jaringan ini (TLS fingerprint),
+  tapi **Chromium WebView bisa**: CNBC embed autoplay penuh ✅,
+  CNN embed & Kompas (`kompas.tv/live`, player YouTube) perlu **satu kali tap/OK** ✅.
+  Ketiganya masuk playlist sebagai `webview:`.
+
+### Status akhir terverifikasi di device (30 channel)
+
+17 bawaan + RCTI ✅, MNCTV ✅, GTV ✅, iNews ✅, TVRI Nasional ✅,
+BeritaSatu ✅, SCTV ✅ (resolver, tertunda), Indosiar ✅ (resolver, live),
+ANTV ✅ (resolver, tertunda), MDTV ✅ (resolver, tertunda),
+CNBC (Web) ✅ autoplay, CNN (Web) ✅ tap, Kompas TV (Web) ✅ tap.
+
+### File baru
+
+- `nasional-v5.m3u` — playlist final 30 channel di device
+  (IP resolver 18080 mengikuti LAN saat push; token poclive di dalamnya
+  berumur ~10 jam — sumber hidupnya `nasional-live.m3u` hasil auto-refresh)
+- `vidio-resolver.py` — resolver remux Vidio (ffmpeg)
+- `auto-refresh-poclive.py` — loop: mint token poclive tiap 9 menit,
+  splice + push playlist; GTV/iNews di-replay otomatis agar token barunya
+  dipakai (guest limited-viewing 660 detik)
+- `build/tvstabil-1.5.2-final2.apk` — APK patched terinstal saat ini
