@@ -82,5 +82,6 @@ adb install -r tvstabil-1.5.2-final.apk   # signer sama dengan yang terinstal
 
 ## Repo
 
-Commit awal: `422c8d8`. Keystore & playlist runtime (token kedaluwarsa)
-di-ignore git — lihat `.gitignore`.
+- Remote: https://github.com/jajangking/tvstabil (private, branch `main`)
+- Keystore signing & playlist runtime (token kedaluwarsa) di-ignore git —
+  lihat `.gitignore`. Backup keystore di luar repo!
