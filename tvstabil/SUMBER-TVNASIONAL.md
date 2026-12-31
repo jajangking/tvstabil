@@ -327,3 +327,26 @@ posisi #33 di playlist v6):
   (server resmi TVRI, pola eds yang sama dengan TVRI Nasional;
   tebakan `Sport`/`TVRISport`/`Olahraga` 404, yang benar `SportHD`).
   Terverifikasi playing di device (pertandingan live France vs Italy).
+
+---
+
+## 10. Tambah dokumenter alam: BBC Earth, Love Nature HD, INWILD (2026-12-31)
+
+Tiga channel dokumenter alam/satwa ditambahkan (total **36 channel**),
+semuanya stream FAST resmi dan terverifikasi playing di device:
+
+- **BBC Earth** — Amagi/Vizio (`amg00793...amagi.tv`)
+- **Love Nature HD** — `mumbai-edge.smartplaytv.in/LoveNature`
+- **INWILD** — Amagi/Samsung UK (`amg00861...amagi.tv`), terverifikasi
+  visual via screenshot (dokumenter gurita laut)
+
+**PBS Nature dicoba lalu dihapus:** master/variant playlist-nya terbuka,
+tapi semua segmen video (±.ts) dibalas 403 oleh CloudFront dari IP
+Indonesia pada semua variasi header (UA/referer/Range/Origin) — geo-block
+segmen. Entry dihapus dari playlist; routing `cloudfront.net` di
+`isProxyHopeless()` dipertahankan di APK (tidak terpakai saat ini).
+
+Kandidat lain yang dites buntu: Real Wild (403), Samsung Wildlife (403),
+DW English (403 dari jaringan ini), Love Nature 4K (hidup tapi ±52 Mbps,
+terlalu berat), Animal Planet (hidup tapi server restream bajakan —
+tidak dimasukkan), Magna Channel (server sumber mati).
