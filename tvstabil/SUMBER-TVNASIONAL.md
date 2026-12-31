@@ -315,3 +315,15 @@ CNBC (Web) ✅ autoplay, CNN (Web) ✅ tap, Kompas TV (Web) ✅ tap.
   splice + push playlist; GTV/iNews di-replay otomatis agar token barunya
   dipakai (guest limited-viewing 660 detik)
 - `build/tvstabil-1.5.2-final2.apk` — APK patched terinstal saat ini
+
+---
+
+## 9. Tambah TVRI Sport (2026-12-31)
+
+Satu channel ditambahkan sesuai permintaan spesifik (total **33 channel**,
+posisi #33 di playlist v6):
+
+- **TVRI Sport** — `https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8`
+  (server resmi TVRI, pola eds yang sama dengan TVRI Nasional;
+  tebakan `Sport`/`TVRISport`/`Olahraga` 404, yang benar `SportHD`).
+  Terverifikasi playing di device (pertandingan live France vs Italy).

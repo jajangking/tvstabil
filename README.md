@@ -21,6 +21,7 @@ hasil bongkaran APK asli, patch smali, script pendukung, dan playlist final.
 | Kompas TV (Web) | kompas.tv/live | perlu 1× tap/OK, player kecil di halaman |
 | RTV | in-app VidioMint (`vidio:1561`) | anak/keluarga Indonesia, live |
 | Mentari TV | in-app VidioMint (`vidio:8237`) | anak Indonesia (dub), live |
+| TVRI Sport | ott-balancer resmi (eds `SportHD`) | olahraga nasional, live |
 
 Detail pencarian source & hasil tes: `tvstabil/SUMBER-TVNASIONAL.md`.
 Bongkaran APK asli: `tvstabil/LAPORAN.md`.
@@ -68,7 +69,7 @@ pendamping sama sekali**:
 # 1) pasang APK standalone (signer sama dengan build sebelumnya: install -r)
 adb install -r tvstabil/build/tvstabil-1.5.2-standalone.apk
 
-# 2) dorong playlist standalone (32 channel, entry Vidio = vidio:<id>)
+# 2) dorong playlist standalone (33 channel, entry Vidio = vidio:<id>)
 SERIAL=<ip:port-adb> sh tvstabil/push-playlist.sh tvstabil/nasional-v6.m3u
 ```
 
