@@ -36,7 +36,12 @@ Bongkaran APK asli: `tvstabil/LAPORAN.md`.
 4. **`launchMode="singleTop"`** — tidak ada lagi instance MainActivity dobel
    (broadcast CONFIG dulu tereksekusi dua kali).
 5. **Timeout prepare 30 detik** (sebelumnya 7 detik) untuk channel lambat.
-6. versionCode 8 / `1.5.2-patched`. **Signer baru** — keystore TIDAK ada di
+6. **Fix FC transisi WebView→player** — `stopWebViewMedia()` asli memanggil
+   dirinya sendiri tanpa henti (rekursi → stack overflow → SIGSEGV setiap
+   pindah dari channel WebView ke channel player). Panggilan rekursif
+   di-nop-kan di smali; fungsi tetap menjalankan pause JS + `about:blank`.
+   Sweep 1–30 channel setelah fix: **nol FC**, satu proses bertahan semua.
+7. versionCode 8 / `1.5.2-patched`. **Signer baru** — keystore TIDAK ada di
    repo (lihat `.gitignore`); simpan `tvstabil-debug.keystore` di tempat aman
    di luar repo. Update dari APK asli wajib uninstall dulu (signer beda).
 

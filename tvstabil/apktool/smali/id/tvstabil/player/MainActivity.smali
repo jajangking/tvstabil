@@ -8765,7 +8765,7 @@
     .line 1243
     :cond_0
     :try_start_0
-    invoke-direct {p0}, Lid/tvstabil/player/MainActivity;->stopWebViewMedia()V
+    nop
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

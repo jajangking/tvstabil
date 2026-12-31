@@ -187,6 +187,45 @@ Hanya butuh: internet + playlist v6 terpasang. Resolver
 
 ---
 
+## 7. Fix FC transisi WebView→player + sweep final (2026-12-31)
+
+Tes channel satu-satu (1–30) menemukan **force close deterministik** pada
+transisi dari channel WebView (Trans TV/Trans7) ke channel player
+berikutnya (TVRI World, Nusantara). Crash buffer menunjukkan native
+SIGSEGV dengan ratusan frame `MainActivity.stopWebViewMedia+10` —
+**rekursi tak berujung di kode asli**:
+
+```java
+public void stopWebViewMedia() {
+    if (webView == null) return;
+    try { stopWebViewMedia(); } catch (Throwable th) {}   // ← bug asli
+    webView.evaluateJavascript("...pause video...", null);
+    webView.onPause();
+    webView.loadUrl("about:blank");
+}
+```
+
+Fix: panggilan rekursif di-nop-kan di smali
+(`MainActivity.smali` di `stopWebViewMedia()`, try pertama).
+Sisa fungsi (pause via JS, onPause, about:blank) tetap jalan.
+
+Sweep ulang 1–30 dengan build final: **nol FC di semua channel**
+(satu PID bertahan dari awal sampai akhir). Catatan per channel:
+
+- CH07 Nusantara & CH26 ANTV sempat `playing=false` di jendela cek
+  harness 7 detik — keduanya lambat prepare (mint+buffer), bukan gagal:
+  verifikasi ulang dengan tunggu lebih lama keduanya `PREPARED`.
+- ANTV pada satu saat dibalas Vidio `right_blocked` (403, kode 10050002)
+  untuk program/IP saat itu — error tertangani rapi (UI error, aplikasi
+  tidak crash). SCTV/ANTV/MDTV memang bergantung keputusan hak siar
+  server Vidio per program/IP/waktu; di waktu lain mint-nya berhasil
+  (SCTV & ANTV & MDTV sempat playing=true di sesi yang sama).
+- Channel Web (Trans TV/Trans7/CNBC/CNN/Kompas) melaporkan
+  `playing=false` di STATE by design (flag MediaPlayer) — tampilannya
+  terverifikasi via screenshot (CNBC autoplay, CNN/Kompas tap 1×).
+
+---
+
 ## 5. LANJUTAN — Semua channel terbuka (2026-12-30, build 1.5.2-patched)
 
 ### Patch aplikasi (di `apktool/`, APK final: `build/tvstabil-1.5.2-final2.apk`)
