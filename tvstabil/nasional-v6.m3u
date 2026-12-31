@@ -76,3 +76,7 @@ webview:https://www.cnbcindonesia.com/embed/tv?smartautoplay=true&comscore=off&c
 webview:https://www.cnnindonesia.com/tv/embed?smartautoplay=true
 #EXTINF:-1 tvg-id="KompasTV.id@WEB" group-title="News",Kompas TV (Web)
 webview:https://kompas.tv/live
+#EXTINF:-1 tvg-id="RTV.id@Vidio" group-title="Kids",RTV
+vidio:1561
+#EXTINF:-1 tvg-id="MentariTV.id@Vidio" group-title="Kids",Mentari TV
+vidio:8237

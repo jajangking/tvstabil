@@ -226,6 +226,23 @@ Sweep ulang 1–30 dengan build final: **nol FC di semua channel**
 
 ---
 
+## 8. Tambah channel anak Indonesia: RTV + Mentari TV (2026-12-31)
+
+Dua channel anak Bahasa Indonesia ditambahkan sebagai entry
+`vidio:` (mint in-app, tanpa server pendamping):
+
+- **RTV** — `vidio:1561` (Vidio live/1561-rtv). Mint OK, struktur live
+  (tanpa window VOD), terverifikasi `PREPARED` + playing di device.
+- **Mentari TV** — `vidio:8237` (Vidio live/8237-mentari-tv, SCM).
+  Mint OK, terverifikasi playing (animasi Indonesia "Bedul").
+
+Total playlist 32 channel. Kandidat anak lain yang dites dan buntu:
+Biznet Kids (stream mati, balik HTML), My Kidz (403 + format DASH),
+Nickelodeon Asia Indonesia (server timeout), Kids TV mediacdn.ru
+(200 tapi channel Rusia, bukan Indo), VTV (SSL putus).
+
+---
+
 ## 5. LANJUTAN — Semua channel terbuka (2026-12-30, build 1.5.2-patched)
 
 ### Patch aplikasi (di `apktool/`, APK final: `build/tvstabil-1.5.2-final2.apk`)
