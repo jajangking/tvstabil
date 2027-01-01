@@ -1,5 +1,6 @@
 # Signing key — JANGAN commit, backup terpisah di luar repo!
 tvstabil/tvstabil-debug.keystore
+tvstabil/tvstabil-release.keystore
 
 # Artefak build antara (APK final yang di-track hanya di build/*-final2.apk)
 tvstabil/build/*-unsigned*.apk

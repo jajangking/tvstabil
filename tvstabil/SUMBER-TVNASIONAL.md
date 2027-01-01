@@ -350,3 +350,25 @@ Kandidat lain yang dites buntu: Real Wild (403), Samsung Wildlife (403),
 DW English (403 dari jaringan ini), Love Nature 4K (hidup tapi ±52 Mbps,
 terlalu berat), Animal Planet (hidup tapi server restream bajakan —
 tidak dimasukkan), Magna Channel (server sumber mati).
+
+---
+
+## 11. Finalisasi aplikasi resmi 1.6.0 (2026-12-31)
+
+- **Ikon launcher baru**: TV + antena + segitiga play di atas gradasi hijau
+  app (semua density mipmap + `ic_launcher_round` + adaptive icon
+  `mipmap-anydpi-v26` dengan foreground safe-zone 66% dan warna background
+  `#06231A`). Dibangkitkan prosedural (PIL), file di `apktool/res/mipmap-*`.
+- **Banner Android TV** 320×180 (`drawable-xhdpi/tv_banner.png`, ditautkan
+  via `android:banner` di MainActivity) agar tampil benar di launcher TV.
+- `android:roundIcon` + `android:allowBackup="false"` di manifest.
+- Versi **1.6.0** (versionCode 9).
+- **Keystore rilis terpisah** `tvstabil-release.keystore`
+  (CN=TV Stabil, O=TV Stabil, L=Jakarta, C=ID; validitas 25 tahun;
+  file & password di luar git — dipegang pemilik). APK rilis
+  `build/tvstabil-1.6.0.apk` ditandatangani keystore ini; APK dev
+  sebelumnya memakai keystore debug. Migrasi signer = uninstall dulu di
+  device lama; device baru (proyektor) langsung pakai yang rilis.
+- Status lingkungan: targetSdk 34 (sideload), permission hanya
+  INTERNET/ACCESS_NETWORK_STATE/WAKE_LOCK, `usesCleartextTraffic`
+  tetap untuk stream HTTP, tak ada dependensi server pendamping.

@@ -103,6 +103,11 @@ apksigner sign --ks tvstabil-debug.keystore --out tvstabil-1.5.2-final.apk build
 adb install -r tvstabil-1.5.2-final.apk   # signer sama dengan yang terinstal
 ```
 
+Build rilis resmi **1.6.0** (`build/tvstabil-1.6.0.apk`): ikon launcher baru
+(TV+antena, semua density + adaptive + round), banner Android TV 320×180,
+`allowBackup=false`, ditandatangani keystore rilis `tvstabil-release.keystore`
+(CN=TV Stabil — file & password di luar git, dipegang pemilik).
+
 ## Repo
 
 - Remote: https://github.com/jajangking/tvstabil (private, branch `main`)
