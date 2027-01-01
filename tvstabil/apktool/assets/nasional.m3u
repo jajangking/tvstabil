@@ -41,3 +41,50 @@ https://jmp2.uk/plu-67f3eb800a1beb98767ca748.m3u8
 https://jmp2.uk/plu-645951c0e94c38000802d2cb.m3u8
 #EXTINF:-1 tvg-id="NickelodeonPlutoTV.us@SD" tvg-logo="https://images.pluto.tv/channels/5ca673e0d0bd6c2689c94ce3/colorLogoPNG.png" group-title="Kids",Nickelodeon Pluto TV
 https://jmp2.uk/plu-5ca673e0d0bd6c2689c94ce3.m3u8
+#EXTINF:-1 tvg-id="RCTI.id@RCTIPLUS" group-title="General",RCTI
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1798632728~hmac=70a379a260e3918ea163d8e6a468cd3ecb05832a94e4c028b3c5f6bb3e970784
+#EXTINF:-1 tvg-id="MNCTV.id@RCTIPLUS" group-title="General",MNCTV
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798632728~hmac=86a4741ccf4715527b199c308f40ea61bfe8fdd48f15adb2e9f532f1b379891e
+#EXTINF:-1 tvg-id="GTV.id@RCTIPLUS" group-title="General",GTV
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1798632728~hmac=740cb50e7d7f788a466b39707d4255c726bb4f332be9772379cff1169c77a0a2
+#EXTINF:-1 tvg-id="iNews.id@RCTIPLUS" group-title="News",iNews
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798632729~hmac=a89f598453927d3ef50a36a991f5237e180121c61dd06870e753fc05cc85827b
+#EXTINF:-1 tvg-id="TVRI.id@Nasional" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png" group-title="General",TVRI Nasional
+https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
+#EXTINF:-1 tvg-id="BeritaSatu.id@Official" http-referrer="https://www.beritasatu.com/beritasatu-live-streaming" group-title="News",BeritaSatu
+#EXTVLCOPT:http-referrer=https://www.beritasatu.com/beritasatu-live-streaming
+https://lnd0t3b922.tenbytecdn.com/ta-sg1/e6b57b20-6c4c-4c7d-8fca-5e7bd4b566d8/master.m3u8
+#EXTINF:-1 tvg-id="SCTV.id@VidioResolver" group-title="General",SCTV
+vidio:204
+#EXTINF:-1 tvg-id="Indosiar.id@VidioResolver" group-title="General",Indosiar
+vidio:205
+#EXTINF:-1 tvg-id="ANTV.id@VidioResolver" group-title="General",ANTV
+vidio:782
+#EXTINF:-1 tvg-id="MDTV.id@VidioResolver" group-title="General",MDTV
+vidio:875
+#EXTINF:-1 tvg-id="CNBCIndonesia.id@EMBED" group-title="Business",CNBC Indonesia (Web)
+webview:https://www.cnbcindonesia.com/embed/tv?smartautoplay=true&comscore=off&counterviews=true
+#EXTINF:-1 tvg-id="CNNIndonesia.id@EMBED" group-title="News",CNN Indonesia (Web)
+webview:https://www.cnnindonesia.com/tv/embed?smartautoplay=true
+#EXTINF:-1 tvg-id="KompasTV.id@WEB" group-title="News",Kompas TV (Web)
+webview:https://kompas.tv/live
+#EXTINF:-1 tvg-id="RTV.id@Vidio" group-title="Kids",RTV
+vidio:1561
+#EXTINF:-1 tvg-id="MentariTV.id@Vidio" group-title="Kids",Mentari TV
+vidio:8237
+#EXTINF:-1 tvg-id="TVRISport.id@OTT" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRI_Sport_2022.svg/960px-TVRI_Sport_2022.svg.png" group-title="Sports",TVRI Sport
+https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
+#EXTINF:-1 tvg-id="BBCEarth.uk@US" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" group-title="Documentary",BBC Earth
+https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="LoveNature.ca@HD" tvg-logo="https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png" group-title="Documentary",Love Nature HD
+https://mumbai-edge.smartplaytv.in/LoveNature/index.m3u8
+#EXTINF:-1 tvg-id="INWILD.nl@SD" tvg-logo="https://cdn.uc.assets.prezly.com/92770c71-9d6f-400f-8311-38e9cfec52c2/InWild_landscape-green.png" group-title="Documentary",INWILD
+https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8

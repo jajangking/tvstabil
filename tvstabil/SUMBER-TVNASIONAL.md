@@ -372,3 +372,27 @@ tidak dimasukkan), Magna Channel (server sumber mati).
 - Status lingkungan: targetSdk 34 (sideload), permission hanya
   INTERNET/ACCESS_NETWORK_STATE/WAKE_LOCK, `usesCleartextTraffic`
   tetap untuk stream HTTP, tak ada dependensi server pendamping.
+
+---
+
+## 12. Playlist built-in di APK (1.6.1) + tes proyektor (2026-12-31)
+
+Playlist final 36 channel sekarang **dibake ke dalam APK**
+(`apktool/assets/nasional.m3u` = isi `nasional-v6.m3u`), jadi fresh
+install langsung mendapat 36 channel tanpa ADB push/server:
+
+- Token poclive kedaluwarsa di playlist bawaan tidak masalah —
+  `PocliveMinter` me-mint ulang dari dalam app saat pertama diputar.
+- tvg-id TVRI Sport diganti `TVRISport.id@OTT` (sebelumnya
+  `TVRISport.id@SD` akan tertimpa URL mati `202.150.172.59` saat
+  refresh otomatis dari iptv-org; id unik membuatnya dipertahankan).
+- Versi naik ke **1.6.1** (versionCode 10), APK rilis
+  `build/tvstabil-1.6.1.apk` (signer keystore rilis yang sama).
+
+**Bukti fresh-install (tanpa push):**
+- HP: uninstall build lama → instal 1.6.1 → `PONG channels=36`,
+  TVRI Sport langsung playing.
+- Proyektor (10.97.210.28, Askey `adt3`, Android 11, 720p):
+  instal 1.6.1 → `pm clear` → `PONG channels=36` dari bawaan,
+  RCTI & MNCTV playing via PocliveMinter in-app (log
+  `PocliveMinter mint rcti/mnctv`), screenshot terverifikasi.

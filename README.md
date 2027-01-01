@@ -72,7 +72,9 @@ pendamping sama sekali**:
 # 1) pasang APK standalone (signer sama dengan build sebelumnya: install -r)
 adb install -r tvstabil/build/tvstabil-1.5.2-standalone.apk
 
-# 2) dorong playlist standalone (36 channel, entry Vidio = vidio:<id>)
+# Playlist 36 channel SUDAH built-in di APK (assets/nasional.m3u) —
+# fresh install langsung 36 channel, tidak perlu push/server apa pun.
+# Push hanya bila mau mengganti playlist dari file lokal:
 SERIAL=<ip:port-adb> sh tvstabil/push-playlist.sh tvstabil/nasional-v6.m3u
 ```
 
