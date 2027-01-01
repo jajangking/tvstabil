@@ -441,6 +441,37 @@ Sweep penuh 36 channel di proyektor (adt3, Android 11) pada build final:
 
 ---
 
+## 15. WebView proyektor mentok di Chrome 83 (Trans TV/Trans7/CNN/Kompas)
+
+Gejala: di proyektor adt3, Trans TV & Trans7 (WebView Detik/JWPlayer)
+hanya menampilkan poster + tombol play — autoplay, tap, Enter remote
+(DPAD_CENTER ke tombol yang fokus), reload berulang, dan kunjungan
+penghangat ke detik.com semuanya tidak memulai pemutaran. CNN sama;
+Kompas (iframe YouTube) hitam. CNBC embed dan Trans TV sebelum
+`pm clear` justru sempat autoplay normal.
+
+Akar masalah di sisi device, bukan app:
+- Provider WebView aktif adalah **AOSP `com.android.webview` 83.0.4103.120
+  (Chrome 83, 2020)**, terpaku oleh konfigurasi ROM board ini.
+- Google WebView 159 berhasil diinstal dari Play Store
+  (`com.google.android.webview` 159.0.8154.107 terpasang), tetapi
+  `cmd webviewupdate set-webview-implementation` menolaknya
+  ("Failed to switch") dan daftar provider valid hanya berisi paket
+  AOSP — ROM hanya mengizinkan provider bersertifikat platform.
+  `pm disable com.android.webview` juga ditolak shell
+  (SecurityException), dan device tidak punya `su`.
+- Di HP (WebView modern) channel yang sama autoplay normal,
+  termasuk dari profil segar pasca-reinstall.
+
+Implikasi: Trans TV/Trans7/CNN/Kompas via WebView tidak bisa
+dipastikan jalan di proyektor ini sampai firmware/WebView-nya
+diperbarui oleh produsen. Tidak ada jalur stream langsung yang
+terbuka dari client non-browser (edge Detik me-reset TLS non-browser;
+Vidio untuk Trans TV/Trans7 adalah paket TV Extra berbayar,
+mint guest balas `401 not_logged_in`).
+
+---
+
 ## 13. Sweep proyektor asli (2026-12-31) — temuan per channel
 
 Device uji: proyektor Askey `adt3` (Android 11, 720p) di
