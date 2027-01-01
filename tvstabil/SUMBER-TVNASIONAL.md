@@ -397,6 +397,14 @@ install langsung mendapat 36 channel tanpa ADB push/server:
   RCTI & MNCTV playing via PocliveMinter in-app (log
   `PocliveMinter mint rcti/mnctv`), screenshot terverifikasi.
 
+  **Re-verifikasi artefak final** (sha256 `1075ea63…`, build pasca
+  fix chunklist/fast-path): fresh uninstall→install di HP dan di
+  proyektor sama-sama langsung `channels=36` dari bawaan; RCTI,
+  TVRI Nasional, TVRI Sport playing di kedua device; TVRI Sport
+  terverifikasi visual (live Croatia vs Argentina). Satu kematian
+  proses di HP saat tes ternyata bukan crash (crash buffer kosong —
+  app ditutup manual di tengah tes), dan relaunch langsung normal.
+
 ---
 
 ## 13. Sweep proyektor asli (2026-12-31) — temuan per channel
