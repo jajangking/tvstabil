@@ -19,3 +19,5 @@ __pycache__/
 *.bak
 
 tvstabil/apktool/build/
+
+tvstabil/build/tvstabil-1.5.2-standalone*.apk
