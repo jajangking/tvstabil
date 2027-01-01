@@ -441,6 +441,30 @@ Sweep penuh 36 channel di proyektor (adt3, Android 11) pada build final:
 
 ---
 
+## 15. Audit proyektor lanjutan: BTV dihapus, endurance (2027-01-01)
+
+- **BTV dihapus dari playlist (36 → 35 channel):** sesi master
+  `90369cf5…` di tenbytecdn balas 404 dari semua client (sesi mati),
+  dan BTV adalah channel yang sama dengan BeritaSatu (sesi
+  `e6b57b20…` masih hidup & sudah ada di playlist). Entry BTV yang
+  mati itu sempat tampil sebagai frame membeku + overlay error
+  di proyektor sebelum dihapus.
+- **Endurance RCTI (poclive hemat, proyektor):** PSS stabil
+  118–127 MB selama 6 menit (tanpa pertumbuhan — tidak ada leak
+  teramati); traffic menit awal ±19 MB (buffer awal), lalu turun
+  (baru ±1 menit bersih sebelum user berpindah channel via remote
+  di tengah tes — data sesudah itu tidak dipakai).
+- **Endurance BBC Earth 720p:** ±2,1–2,7 Mbps steady-state
+  (±0,9–1,2 GB/jam) — jauh di bawah batas varian 720p-nya;
+  PSS naik ke ±139 MB lalu plateau.
+- Konteks pemakaian: poclive hemat ±0,5–1 Mbps (±0,2–0,4 GB/jam),
+  BBC Earth ±2–2,7 Mbps (±0,9–1,2 GB/jam); surfing cepat 36 channel
+  @3,5 dtk tanpa FC (buffer awal per klik yang dominan).
+- Suhu: API baterai/thermal board ini tidak melaporkan data
+  (selalu 0) — tidak ada tanda throttling selama tes.
+
+---
+
 ## 15. Urutan channel direstrukturisasi (2027-01-01)
 
 Playlist ditata ulang per blok berdasarkan frekuensi pakai (total tetap
