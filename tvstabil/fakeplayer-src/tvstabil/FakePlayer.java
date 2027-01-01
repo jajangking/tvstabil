@@ -56,7 +56,16 @@ public class FakePlayer extends MediaPlayer {
 
     public FakePlayer(Context context) {
         super();
-        exo = new ExoPlayer.Builder(context).build();
+        android.util.DisplayMetrics dm = context.getResources().getDisplayMetrics();
+        int cap = Math.max(dm.widthPixels, dm.heightPixels);
+        androidx.media3.exoplayer.trackselection.DefaultTrackSelector ts =
+                new androidx.media3.exoplayer.trackselection.DefaultTrackSelector(context);
+        ts.setParameters(ts.buildUponParameters().setMaxVideoSize(cap, cap).build());
+        exo = new ExoPlayer.Builder(context)
+                .setBandwidthMeter(new androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.Builder(context)
+                        .setInitialBitrateEstimate(4000000).build())
+                .setTrackSelector(ts)
+                .build();
         exo.addListener(new Player.Listener() {
             @Override
             public void onPlaybackStateChanged(int state) {
@@ -123,8 +132,6 @@ public class FakePlayer extends MediaPlayer {
                 .setUserAgent(UA)
                 .setConnectTimeoutMs(15000)
                 .setReadTimeoutMs(20000)
-                .setDefaultRequestProperties(
-                        Collections.singletonMap("Referer", "https://www.vidio.com/"))
                 .setAllowCrossProtocolRedirects(true);
     }
 

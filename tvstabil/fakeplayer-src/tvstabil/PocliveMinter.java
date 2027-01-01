@@ -169,10 +169,53 @@ public final class PocliveMinter {
         return false;
     }
 
+    private static final ConcurrentHashMap<String, String[]> CHUNK_CACHE = new ConcurrentHashMap<>();
+
+    /** Sesi chunklist_w..._sleng (Metro/detik) kedaluwarsa dalam hitungan detik:
+     *  ambil master terbaru (cache 5 dtk) lalu cocokkan varian dari suffix bitrate. */
+    private static String resolveChunklist(String url) throws Exception {
+        int slash = url.lastIndexOf('/');
+        String dir = url.substring(0, slash + 1);
+        String masterUrl = dir + "playlist.m3u8";
+        long now = System.currentTimeMillis() / 1000;
+        String[] ent = CHUNK_CACHE.get(masterUrl);
+        String text;
+        if (ent != null && now - Long.parseLong(ent[0]) < 5) {
+            text = ent[1];
+        } else {
+            text = httpGet(masterUrl, null, false);
+            CHUNK_CACHE.put(masterUrl, new String[]{String.valueOf(now), text});
+        }
+        String file = basename(url);
+        int bi = file.indexOf("_b");
+        String suffix = bi >= 0 ? file.substring(bi) : file;
+        for (String ln : text.split("\n")) {
+            String s = ln.trim();
+            if (!s.isEmpty() && !s.startsWith("#") && s.endsWith(suffix)) {
+                return resolveRelative(masterUrl, s);
+            }
+        }
+        return url;
+    }
+
     /** Dipanggil LocalProxy.serve() sebelum fetch upstream. Tidak pernah throw. */
     public static String resolve(String url) {
         try {
-            if (url == null || !url.contains("poclive.rctiplus.id")) {
+            if (url == null) {
+                return url;
+            }
+            if (url.contains("chunklist_w") && url.contains("_sleng")) {
+                try {
+                    String fresh = resolveChunklist(url);
+                    if (fresh != null) {
+                        return fresh;
+                    }
+                } catch (Throwable t) {
+                    Log.w("TVFake", "chunklist resolve gagal, pakai URL asli: " + t);
+                }
+                return url;
+            }
+            if (!url.contains("poclive.rctiplus.id")) {
                 return url;
             }
             long now = System.currentTimeMillis() / 1000;

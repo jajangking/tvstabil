@@ -407,6 +407,40 @@ install langsung mendapat 36 channel tanpa ADB push/server:
 
 ---
 
+## 14. Audit stabilitas proyektor + perbaikan Metro & Love Nature (2027-01-01)
+
+Sweep penuh 36 channel di proyektor (adt3, Android 11) pada build final:
+
+- **Nol FC** di semua transisi (termasuk WebView→player pasca fix §7);
+  satu PID bertahan sepanjang sweep.
+- Channel yang terlihat gagal pada jendela cek pendek ternyata
+  **lambat prepare di SoC proyektor** (Moji, BTV, Cartoon Network,
+  Nickelodeon Toons, GTV, INWILD) — dengan tunggu 22–30 dtk semuanya
+  `PREPARED` + playing. Cartoon Network/INWILD/RCTI/MNCTV sempat
+  error audio-decoder lalu sembuh via retry-on-error FakePlayer.
+- **Metro TV diperbaiki**: jalur direct edge.medcom.id gagal permanen
+  di proyektor (sesi `chunklist_w..._sleng` kedaluwarsa dalam
+  hitungan detik; varian 404 untuk semua variasi header/koneksi).
+  Entry diganti ke **Vidio `vidio:777`** (tvg-id unik
+  `MetroTV.id@VidioResolver`) — terverifikasi playing di proyektor
+  dan HP. Dukungan chunklist di `PocliveMinter` + routing
+  `medcom.id`/`cloudfront.net` di `isProxyHopeless()` dipertahankan
+  di APK (tidak terpakai untuk Metro lagi).
+- **Love Nature HD diperbaiki**: stream HD-nya ber-audio AC-3 yang
+  tidak didecode SoC proyektor (`MediaCodecAudioRenderer error`).
+  Entry diganti ke master **Love Nature 4K** Akamai yang audionya
+  AAC (`mp4a.40.2`) — terverifikasi playing (visual jernih).
+- **SCTV** intermiten `right_blocked` dari Vidio per program/IP
+  (terbukti berubah-ubah di sesi yang sama) — perilaku server.
+- WebView di proyektor: Trans TV & CNBC tampil normal; CNN mentok
+  di poster (tap/OK tidak memulai player di WebView lama adt3),
+  Kompas hitam (iframe YouTube tidak ter-render WebView lama).
+  Keduanya normal di HP.
+- Artefak repo diperbarui ke build ini:
+  `build/tvstabil-1.6.1.apk` sha256 `e38cac1d…`.
+
+---
+
 ## 13. Sweep proyektor asli (2026-12-31) — temuan per channel
 
 Device uji: proyektor Askey `adt3` (Android 11, 720p) di
