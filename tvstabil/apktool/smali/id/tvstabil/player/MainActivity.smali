@@ -5817,6 +5817,14 @@
 
     if-nez v0, :cond_1
 
+    const-string v0, "medcom.id"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
     const-string v0, "bpmedialive.com"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z

@@ -396,3 +396,34 @@ install langsung mendapat 36 channel tanpa ADB push/server:
   instal 1.6.1 → `pm clear` → `PONG channels=36` dari bawaan,
   RCTI & MNCTV playing via PocliveMinter in-app (log
   `PocliveMinter mint rcti/mnctv`), screenshot terverifikasi.
+
+---
+
+## 13. Sweep proyektor asli (2026-12-31) — temuan per channel
+
+Device uji: proyektor Askey `adt3` (Android 11, 720p) di
+`10.97.210.28:5555`. Sweep 1–36 channel via CLI (jeda ±9 dtk/channel):
+
+- **Tidak ada FC sama sekali** (satu PID bertahan sepanjang sweep).
+- **27 channel langsung `playing=true`** dalam jendela harness.
+- **5 channel WebView** (Trans TV, Trans7, CNBC, CNN, Kompas):
+  flag MediaPlayer selalu `false` by design; Trans TV & CNBC
+  terverifikasi tampil via screenshot, CNN/Kompas perlu 1× tap/OK.
+- **6 channel sempat terindikasi gagal padahal cuma lambat prepare**
+  di SoC proyektor yang lebih pelan (Moji, BTV, Cartoon Network,
+  Nickelodeon Toons, GTV, INWILD): dengan tunggu 22–25 dtk semuanya
+  `PREPARED` + playing. Cartoon Network/INWILD sempat error audio
+  decoder lalu sembuh via retry-on-error di FakePlayer.
+- **SCTV**: saat sweep dibalas `right_blocked` Vidio (per-program/IP,
+  berubah-ubah) — di sesi lain playing normal. Bukan bug app.
+- **Metro TV: satu-satunya gagal permanen di proyektor ini.**
+  Di HP (Android 16) normal. Penyebab: sesi `chunklist_w..._sleng`
+  edge.medcom.id kedaluwarsa dalam hitungan detik + varian ditolak
+  untuk fingerprint TLS stack lama (Android 11 adt3) — dari host
+  pun varian balas 404 pada semua variasi header/koneksi persisten,
+  sementara master selalu 200. Routing via LocalProxy +
+  `PocliveMinter.resolveChunklist` (master segar per 5 dtk) sudah
+  dicoba dan tetap 404 di segmen. Jalur WebView ke
+  `video.medcom.id/streaming/tv` membuka halaman artikel, bukan
+  player. Kesimpulan: keterbatasan device proyektor ini untuk
+  edge Metro; di HP/TV box Android baru Metro playing normal.
