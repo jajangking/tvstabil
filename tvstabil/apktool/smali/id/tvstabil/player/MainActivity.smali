@@ -2122,6 +2122,20 @@
     .line 914
     invoke-virtual {v0, v6}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
 
+    invoke-static {}, Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+
+    move-result-object v8
+
+    iget-object v9, v1, Lid/tvstabil/player/MainActivity;->webView:Landroid/webkit/WebView;
+
+    invoke-virtual {v8, v9, v2}, Landroid/webkit/CookieManager;->setAcceptThirdPartyCookies(Landroid/webkit/WebView;Z)V
+
+    const/16 v8, 0x2
+
+    invoke-virtual {v0, v8}, Landroid/webkit/WebSettings;->setCacheMode(I)V
+
+    invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;->setDatabaseEnabled(Z)V
+
     .line 915
     invoke-virtual {v0, v6}, Landroid/webkit/WebSettings;->setLoadWithOverviewMode(Z)V
 
