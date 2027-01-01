@@ -441,6 +441,33 @@ Sweep penuh 36 channel di proyektor (adt3, Android 11) pada build final:
 
 ---
 
+## 15. Urutan channel direstrukturisasi (2027-01-01)
+
+Playlist ditata ulang per blok berdasarkan frekuensi pakai (total tetap
+36 channel, isi sama — hanya urutan & tvg-id TVRI Sport):
+
+1. **Umum & Berita (1–23):** RCTI, MNCTV, SCTV, Indosiar, GTV, iNews,
+   TVRI Nasional, Trans TV, Trans7, ANTV, MDTV, Metro TV, tvOne,
+   CNBC, CNN, Kompas TV, BeritaSatu, BTV, Nusantara TV, DAAI TV,
+   Moji, TVRI World, TVRI Jakarta
+2. **Anak (24–32):** Mentari TV, RTV, Spacetoon, Cartoon Network Asia,
+   LEGO Kids TV, 90s Kids TV 2, Nickelodeon Classics,
+   Nickelodeon Toons, Nickelodeon Pluto TV
+3. **Olahraga (33):** TVRI Sport
+4. **Alam/Dokumenter (34–36):** BBC Earth, Love Nature HD, INWILD
+
+* Playlist `nasional-v6.m3u` ditulis ulang dengan urutan ini (entry
+  dipetakan via tvg-id, tidak ada isi yang berubah selain urutan dan
+  tvg-id TVRI Sport `TVRISport.id@OTT` dari §12).
+* Urutan baru **di-bake ke APK** (`apktool/assets/nasional.m3u`), build
+  1.6.1 diperbarui (sha256 `a6295aef…`, signer rilis sama) dan
+  terinstal di HP + proyektor (`install -r`) + playlist cache
+  diperbarui via push. Fresh install langsung mendapat urutan ini.
+* Spot-check pasca-rombak: RCTI (#1), Mentari TV (#24), TVRI Sport
+  (#33) playing di HP dan proyektor.
+
+---
+
 ## 15. WebView proyektor mentok di Chrome 83 (Trans TV/Trans7/CNN/Kompas)
 
 Gejala: di proyektor adt3, Trans TV & Trans7 (WebView Detik/JWPlayer)

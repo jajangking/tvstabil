@@ -1,14 +1,26 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="TVRIWorld.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRIWorld.png/960px-TVRIWorld.png" group-title="Undefined",TVRI World
-https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8
-#EXTINF:-1 tvg-id="TVRI.id@Jakarta" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png" group-title="General",TVRI Jakarta (576i)
-https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8
-#EXTINF:-1 tvg-id="MetroTV.id@VidioResolver" tvg-logo="https://i.imgur.com/QnU70NI.png" group-title="News",Metro TV
-vidio:777
-#EXTINF:-1 tvg-id="tvOne.id@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvOne_2023.svg/960px-TvOne_2023.svg.png" http-referrer="https://www.dens.tv/" http-user-agent="DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1" group-title="Undefined",tvOne HD
-#EXTVLCOPT:http-referrer=https://www.dens.tv/
-#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
-https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8
+#EXTINF:-1 tvg-id="RCTI.id@RCTIPLUS" group-title="General",RCTI
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1798632728~hmac=70a379a260e3918ea163d8e6a468cd3ecb05832a94e4c028b3c5f6bb3e970784
+#EXTINF:-1 tvg-id="MNCTV.id@RCTIPLUS" group-title="General",MNCTV
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798632728~hmac=86a4741ccf4715527b199c308f40ea61bfe8fdd48f15adb2e9f532f1b379891e
+#EXTINF:-1 tvg-id="SCTV.id@VidioResolver" group-title="General",SCTV
+vidio:204
+#EXTINF:-1 tvg-id="Indosiar.id@VidioResolver" group-title="General",Indosiar
+vidio:205
+#EXTINF:-1 tvg-id="GTV.id@RCTIPLUS" group-title="General",GTV
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1798632728~hmac=740cb50e7d7f788a466b39707d4255c726bb4f332be9772379cff1169c77a0a2
+#EXTINF:-1 tvg-id="iNews.id@RCTIPLUS" group-title="News",iNews
+#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798632729~hmac=a89f598453927d3ef50a36a991f5237e180121c61dd06870e753fc05cc85827b
+#EXTINF:-1 tvg-id="TVRI.id@Nasional" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png" group-title="General",TVRI Nasional
+https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
 #EXTINF:-1 tvg-id="TransTV.id@DETIK" group-title="General",Trans TV
 #EXTVLCOPT:http-referrer=https://20.detik.com/live/trans-tv
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
@@ -17,14 +29,41 @@ webview:https://20.detik.com/watch/livestreaming-transtv?smartautoplay=true
 #EXTVLCOPT:http-referrer=https://20.detik.com/live/trans-7
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
 webview:https://20.detik.com/watch/livestreaming-trans7?smartautoplay=true
+#EXTINF:-1 tvg-id="ANTV.id@VidioResolver" group-title="General",ANTV
+vidio:782
+#EXTINF:-1 tvg-id="MDTV.id@VidioResolver" group-title="General",MDTV
+vidio:875
+#EXTINF:-1 tvg-id="MetroTV.id@VidioResolver" tvg-logo="https://i.imgur.com/QnU70NI.png" group-title="News",Metro TV
+vidio:777
+#EXTINF:-1 tvg-id="tvOne.id@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvOne_2023.svg/960px-TvOne_2023.svg.png" http-referrer="https://www.dens.tv/" http-user-agent="DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1" group-title="Undefined",tvOne HD
+#EXTVLCOPT:http-referrer=https://www.dens.tv/
+#EXTVLCOPT:http-user-agent=DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1
+https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8
+#EXTINF:-1 tvg-id="CNBCIndonesia.id@EMBED" group-title="Business",CNBC Indonesia (Web)
+webview:https://www.cnbcindonesia.com/embed/tv?smartautoplay=true&comscore=off&counterviews=true
+#EXTINF:-1 tvg-id="CNNIndonesia.id@EMBED" group-title="News",CNN Indonesia (Web)
+webview:https://www.cnnindonesia.com/tv/embed?smartautoplay=true
+#EXTINF:-1 tvg-id="KompasTV.id@WEB" group-title="News",Kompas TV (Web)
+webview:https://kompas.tv/live
+#EXTINF:-1 tvg-id="BeritaSatu.id@Official" http-referrer="https://www.beritasatu.com/beritasatu-live-streaming" group-title="News",BeritaSatu
+#EXTVLCOPT:http-referrer=https://www.beritasatu.com/beritasatu-live-streaming
+https://lnd0t3b922.tenbytecdn.com/ta-sg1/e6b57b20-6c4c-4c7d-8fca-5e7bd4b566d8/master.m3u8
+#EXTINF:-1 tvg-id="BTV.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/BTV_%28Indonesia%29_logo_%282025%29.svg/960px-BTV_%28Indonesia%29_logo_%282025%29.svg.png" group-title="News",BTV (Indonesia)
+https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8
 #EXTINF:-1 tvg-id="NusantaraTV.id@SD" tvg-logo="https://i.imgur.com/viun5hj.png" group-title="General",Nusantara TV
 https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8
 #EXTINF:-1 tvg-id="DAAITV.id@SD" tvg-logo="https://i.imgur.com/YC7JCHo.png" group-title="Religious",DAAI TV
 https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8
 #EXTINF:-1 tvg-id="Moji.id@SD" tvg-logo="https://i.imgur.com/mM9zapJ.png" group-title="General",Moji
 https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8
-#EXTINF:-1 tvg-id="BTV.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/BTV_%28Indonesia%29_logo_%282025%29.svg/960px-BTV_%28Indonesia%29_logo_%282025%29.svg.png" group-title="News",BTV (Indonesia)
-https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8
+#EXTINF:-1 tvg-id="TVRIWorld.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRIWorld.png/960px-TVRIWorld.png" group-title="Undefined",TVRI World
+https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8
+#EXTINF:-1 tvg-id="TVRI.id@Jakarta" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png" group-title="General",TVRI Jakarta (576i)
+https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8
+#EXTINF:-1 tvg-id="MentariTV.id@Vidio" group-title="Kids",Mentari TV
+vidio:8237
+#EXTINF:-1 tvg-id="RTV.id@Vidio" group-title="Kids",RTV
+vidio:1561
 #EXTINF:-1 tvg-id="SpacetoonArabic.ae@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png" http-referrer="https://spacetoon.com" group-title="Kids",Spacetoon
 #EXTVLCOPT:http-referrer=https://spacetoon.com
 https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8
@@ -41,45 +80,6 @@ https://jmp2.uk/plu-67f3eb800a1beb98767ca748.m3u8
 https://jmp2.uk/plu-645951c0e94c38000802d2cb.m3u8
 #EXTINF:-1 tvg-id="NickelodeonPlutoTV.us@SD" tvg-logo="https://images.pluto.tv/channels/5ca673e0d0bd6c2689c94ce3/colorLogoPNG.png" group-title="Kids",Nickelodeon Pluto TV
 https://jmp2.uk/plu-5ca673e0d0bd6c2689c94ce3.m3u8
-#EXTINF:-1 tvg-id="RCTI.id@RCTIPLUS" group-title="General",RCTI
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
-https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1798632728~hmac=70a379a260e3918ea163d8e6a468cd3ecb05832a94e4c028b3c5f6bb3e970784
-#EXTINF:-1 tvg-id="MNCTV.id@RCTIPLUS" group-title="General",MNCTV
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
-https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798632728~hmac=86a4741ccf4715527b199c308f40ea61bfe8fdd48f15adb2e9f532f1b379891e
-#EXTINF:-1 tvg-id="GTV.id@RCTIPLUS" group-title="General",GTV
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
-https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1798632728~hmac=740cb50e7d7f788a466b39707d4255c726bb4f332be9772379cff1169c77a0a2
-#EXTINF:-1 tvg-id="iNews.id@RCTIPLUS" group-title="News",iNews
-#EXTVLCOPT:http-referrer=https://www.rctiplus.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
-https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798632729~hmac=a89f598453927d3ef50a36a991f5237e180121c61dd06870e753fc05cc85827b
-#EXTINF:-1 tvg-id="TVRI.id@Nasional" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png" group-title="General",TVRI Nasional
-https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
-#EXTINF:-1 tvg-id="BeritaSatu.id@Official" http-referrer="https://www.beritasatu.com/beritasatu-live-streaming" group-title="News",BeritaSatu
-#EXTVLCOPT:http-referrer=https://www.beritasatu.com/beritasatu-live-streaming
-https://lnd0t3b922.tenbytecdn.com/ta-sg1/e6b57b20-6c4c-4c7d-8fca-5e7bd4b566d8/master.m3u8
-#EXTINF:-1 tvg-id="SCTV.id@VidioResolver" group-title="General",SCTV
-vidio:204
-#EXTINF:-1 tvg-id="Indosiar.id@VidioResolver" group-title="General",Indosiar
-vidio:205
-#EXTINF:-1 tvg-id="ANTV.id@VidioResolver" group-title="General",ANTV
-vidio:782
-#EXTINF:-1 tvg-id="MDTV.id@VidioResolver" group-title="General",MDTV
-vidio:875
-#EXTINF:-1 tvg-id="CNBCIndonesia.id@EMBED" group-title="Business",CNBC Indonesia (Web)
-webview:https://www.cnbcindonesia.com/embed/tv?smartautoplay=true&comscore=off&counterviews=true
-#EXTINF:-1 tvg-id="CNNIndonesia.id@EMBED" group-title="News",CNN Indonesia (Web)
-webview:https://www.cnnindonesia.com/tv/embed?smartautoplay=true
-#EXTINF:-1 tvg-id="KompasTV.id@WEB" group-title="News",Kompas TV (Web)
-webview:https://kompas.tv/live
-#EXTINF:-1 tvg-id="RTV.id@Vidio" group-title="Kids",RTV
-vidio:1561
-#EXTINF:-1 tvg-id="MentariTV.id@Vidio" group-title="Kids",Mentari TV
-vidio:8237
 #EXTINF:-1 tvg-id="TVRISport.id@OTT" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRI_Sport_2022.svg/960px-TVRI_Sport_2022.svg.png" group-title="Sports",TVRI Sport
 https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
 #EXTINF:-1 tvg-id="BBCEarth.uk@US" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" group-title="Documentary",BBC Earth
