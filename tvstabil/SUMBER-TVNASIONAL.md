@@ -551,3 +551,25 @@ Device uji: proyektor Askey `adt3` (Android 11, 720p) di
   `video.medcom.id/streaming/tv` membuka halaman artikel, bukan
   player. Kesimpulan: keterbatasan device proyektor ini untuk
   edge Metro; di HP/TV box Android baru Metro playing normal.
+
+---
+
+## 16. Cek limit grup MNC di proyektor (2027-01-02)
+
+Sifat limit dari API toutatis (properties per channel):
+
+- **RCTI & MNCTV:** `limited=false`, durasi 0, `access_flow=off` —
+  tidak kena guest limit sama sekali (token ±10 jam saja yang
+  di-refresh PocliveMinter).
+- **GTV & iNews:** `limited=true`, `limited_viewing_duration=660`,
+  `access_flow=limited_viewing_first` — guest dibatasi 660 detik
+  per sesi token.
+
+Endurance GTV 13 menit di proyektor (build final): `playing=true`
+terus di setiap sampling menit 1–13, melewati titik 660 detik
+(±01:59) tanpa putus dan **nol respons non-200** di proxy.
+Mekanismenya: `PocliveMinter` me-remint master GTV/iNews setelah
+540 detik dipakai (sebelum 660 detik), dan perbaikan fast-path
+(§6/§14) memastikan segmen selalu diterjemahkan ke token segar —
+kegagalan lama di ±660 dtk sudah tidak terjadi. iNews memakai
+mekanisme identik (prefix sama di daftar TTL guest minter).
